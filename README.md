@@ -1,38 +1,137 @@
+# BOFU - Solana Sol Transfer Application
 
- <h1>Solana Wallet</h1>
-    <p>This is a simple Solana wallet application built using Next.js and Solana Web3.js library. The application allows users to connect their wallets and send SOL to other wallet addresses.</p>
-    <h2>Getting Started</h2>
-    <p>To get started with this project, follow the steps below:</p>
-    <ol>
-        <li>Clone the repository using the command: <code>git clone https://github.com/codescalper/send-sols.git</code></li>
-        <li>Navigate to the project directory using the command: <code>cd send-sols</code></li>
-        <li>Install the dependencies using the command: <code>npm install</code></li>
-        <li>Run the application using the command: <code>npm run dev</code></li>
-        <li>Visit http://localhost:3000 in your web browser to view the application.</li>
-    </ol>
-   
-   <h2>Tech Stack</h2>
-    <ul>
-      <li>React</li>
-      <li>@solana/wallet-adapter-react-ui</li>
-      <li>@solana/wallet-adapter-react</li>
-      <li>@solana/web3.js</li>
-      <li>Next.js</li>
-      <li>Node.js</li>
-      <li>TypeScript</li>
-      <li>CSS (using CSS modules)</li>
-    </ul>
-    
-   <h2>List of Wallets added</h2>
-    <ul> 
-      <li>Phantom Wallet</li> 
-      <li>Backpack Wallet</li> 
-    </ul>
+A Next.js-based web application built on the Solana blockchain that enables users to send SOL tokens to specified wallet addresses using Phantom or Backpack wallet integrations.
 
-   <h2>Usage</h2>
-    <p>When you visit the application, you will see a header with a logo, a text "Send some SOLs" and a wallet connect button. Click on the wallet connect button to connect your wallet.</p>
-    <p>Once your wallet is connected, you will see your balance displayed on the screen. You can also send SOL to other wallet addresses using the "Send SOL" form. Simply enter the amount of SOL you want to send and the recipient wallet address, and click the "Send" button.</p>
-    <p>After you have sent SOL, you will receive a transaction signature (txSig) which you can use to track your transaction on the Solana Explorer. Simply click the link provided on the screen to view your transaction on the Solana Explorer.</p>
-    
-   <h2>Contributing</h2>
-    <p>If you would like to contribute to this project, feel free to create a pull request.</p>
+## Project Overview
+
+BOFU is a fun and engaging Solana frontend application that combines storytelling with utility. The project features an interactive "About" component that allows users to connect their Solana wallets and transfer SOL tokens while enjoying narratives about the fictional "BOFU" currency in Funnycoinville.
+
+## Tech Stack
+
+- **Framework**: Next.js 12.1.2
+- **Language**: TypeScript
+- **Blockchain**: Solana Web3.js
+- **Wallet Integration**: 
+  - @solana/wallet-adapter-react
+  - @solana/wallet-adapter-react-ui
+  - Phantom Wallet Adapter
+  - Backpack Wallet Adapter
+- **Styling**: CSS Modules
+- **Node.js**: React 18.0.0
+
+## Project Structure
+
+```
+bofu-sol-transfer/
+├── components/              # React components
+│   ├── About.tsx           # Main component with story and SOL transfer functionality
+│   ├── AppBar.tsx          # Navigation header with branding
+│   ├── BalanceDisplay.tsx  # Wallet balance display (currently unused)
+│   ├── SendSolForm.tsx     # SOL transfer form component (currently unused)
+│   └── WalletContextProvider.tsx  # Solana wallet context provider
+├── constants/
+│   └── Constants.ts        # Application constants including story narratives
+├── pages/
+│   ├── _app.tsx            # Next.js app wrapper
+│   └── index.tsx           # Home page
+├── public/                 # Static assets
+├── styles/
+│   ├── globals.css         # Global styles
+│   └── Home.module.css     # Home page styles
+├── package.json
+├── tsconfig.json
+└── next.config.js
+```
+
+## Key Features
+
+### Wallet Integration
+- Multi-wallet support with Phantom and Backpack adapters
+- Solana Devnet connection for testing
+- Secure transaction signing through connected wallets
+
+### Sol Transfer
+The `About` component provides functionality to:
+- Connect a Solana wallet (Phantom or Backpack)
+- Send exactly 1 SOL to a hardcoded recipient address (`JUdkx9cRzAXyNSqUbnp7Hs3ZH6m9LyNy21wXnkodjwV`)
+- Track transaction signatures on the Solana Explorer
+- View transaction status on Devnet
+
+### Interactive Storytelling
+The app includes narratives about the BOFU currency stored in `Constants.ts` that provide context and personality to the application.
+
+### App Header
+The navigation bar displays the project tagline "Home.Story.Comiconomics.utility" with social media placeholders.
+
+## Available Scripts
+
+```bash
+# Development server (runs on http://localhost:3000)
+npm run dev
+
+# Build for production
+npm run build
+
+# Start production server
+npm start
+
+# Run ESLint
+npm run lint
+```
+
+## Getting Started
+
+### Prerequisites
+- Node.js 14+ and npm
+- A Solana Devnet wallet with test SOL (Phantom or Backpack)
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/yourusername/bofu-sol-transfer.git
+   cd bofu-sol-transfer
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
+
+### Using the Application
+
+1. **Connect Wallet**: Click the wallet connection button to link your Phantom or Backpack wallet
+2. **View Story**: Read about the BOFU currency and its narrative
+3. **Send SOL**: Click to send 1 SOL to the BOFU recipient address
+4. **Track Transaction**: View your transaction on Solana Explorer via the provided link
+
+## Current State
+
+- The main `Home` component currently displays only the `About` component
+- `BalanceDisplay` and `SendSolForm` components are commented out in the main page
+- The SOL transfer functionality is hardcoded to a single recipient address
+- Connection is set to Solana Devnet for testing purposes
+
+## Future Enhancements
+
+- Enable dynamic recipient address input (SendSolForm component)
+- Implement balance display functionality
+- Add transaction history
+- Enhance UI/UX design
+- Deploy to mainnet
+- Add additional wallet adapters
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Disclaimer
+
+This is a development/testing application using Solana Devnet. Only use test SOL from faucets. The hardcoded recipient address is for demonstration purposes only.
